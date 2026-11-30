@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poller Daddy | Your Opinion Matters</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <h2 class="logo">Poller Daddy</h2>
+
+        <nav>
+            <a href="#top">Home</a>
+            <a href="#categories">Explore</a>
+            <a href="#polls">Trending</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="create-link" data-open-create>+ Create poll</button>
+            <button class="login-btn">Login</button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="top">
+        <h1>Your opinion.<br>Your vote.</h1>
+        <p>Every vote is final. Pick a side, lock it in, and see where you stand.</p>
+        <div class="hero-actions">
+            <button class="explore-btn">Explore polls</button>
+            <button class="create-btn" data-open-create>+ Create your own poll</button>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories" id="categories">
+        <h2>Explore categories</h2>
+
+        <div class="category-list">
+            <button class="category active" data-category="All">All</button>
+            <button class="category" data-category="Movies">🎬 Movies</button>
+            <button class="category" data-category="Sports">⚽ Sports</button>
+            <button class="category" data-category="Technology">📱 Technology</button>
+            <button class="category" data-category="Automobiles">🚗 Automobiles</button>
+        </div>
+    </section>
+
+    <!-- Trending Polls (rendered by script.js) -->
+    <section class="polls" id="polls">
+        <h2>Trending polls</h2>
+        <div class="poll-grid" id="poll-grid"></div>
+    </section>
+
+    <!-- Create Poll Dialog -->
+    <dialog id="create-dialog">
+        <form id="create-form" method="dialog" novalidate>
+            <div class="dialog-head">
+                <h3>Create your own poll</h3>
+                <button type="button" class="close-btn" aria-label="Close" data-close-create>✕</button>
+            </div>
+
+            <label for="q-input">Your question</label>
+            <input id="q-input" type="text" maxlength="120" placeholder="What do you want to ask?" autocomplete="off">
+
+            <label for="cat-select">Category</label>
+            <select id="cat-select">
+                <option>Movies</option>
+                <option>Sports</option>
+                <option>Technology</option>
+                <option>Automobiles</option>
+            </select>
+
+            <label>Options <span class="muted">(2 to 6)</span></label>
+            <div id="option-inputs"></div>
+            <button type="button" class="add-option" id="add-option">+ Add option</button>
+
+            <p class="form-error" id="form-error" role="alert"></p>
+
+            <div class="dialog-actions">
+                <button type="button" class="ghost-btn" data-close-create>Cancel</button>
+                <button type="submit" class="publish-btn">Publish poll</button>
+            </div>
+        </form>
+    </dialog>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 Poller Daddy. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
